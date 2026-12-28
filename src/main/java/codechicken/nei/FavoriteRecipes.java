@@ -175,7 +175,9 @@ public class FavoriteRecipes {
                         src.close();
                         dst.close();
                     }
-                } catch (IOException e) {}
+                } catch (IOException e) {
+                    NEIClientConfig.logger.error("Failed to copy favorites file backup", e);
+                }
             }
         }
 

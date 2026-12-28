@@ -292,7 +292,9 @@ public class GuiContainerManager {
                 return itemstack.getRarity().rarityColor.toString() + namelist.get(0) + EnumChatFormatting.RESET;
             }
 
-        } catch (Throwable ignored) {}
+        } catch (Throwable t) {
+            NEIClientConfig.logger.debug("Failed to get display name for {}", itemstack, t);
+        }
 
         return "Unnamed";
     }
@@ -303,6 +305,9 @@ public class GuiContainerManager {
      *
      * @param itemstack The stack to get the name for
      * @return The multiline display name of this item separated by '#'
+     */
+    /**
+     * @deprecated Kept for backwards compatibility.
      */
     @Deprecated
     public static String concatenatedDisplayName(ItemStack itemstack, boolean includeHandlers) {

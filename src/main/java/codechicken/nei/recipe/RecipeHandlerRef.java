@@ -185,7 +185,9 @@ public class RecipeHandlerRef {
                 }
 
                 return !transferRecipe.isDefault();
-            } catch (NoSuchMethodException e) {}
+            } catch (NoSuchMethodException e) {
+                // Handler without a custom transfer method; not an error.
+            }
 
             return false;
         });

@@ -59,11 +59,17 @@ public class ScrollBar {
         return new ScrollBar();
     }
 
+    /**
+     * @deprecated Use the {@link codechicken.nei.scroll.ScrollBar} constructor instead.
+     */
     @Deprecated
     public static ScrollBar defaultVerticalBar() {
         return UIWidgetTexture.verticalScrollBar();
     }
 
+    /**
+     * @deprecated Use the {@link codechicken.nei.scroll.ScrollBar} constructor instead.
+     */
     @Deprecated
     public static ScrollBar defaultHorizontalBar() {
         return UIWidgetTexture.horizontalScrollBar();

@@ -121,7 +121,9 @@ class SearchRecipeHandler<H extends IRecipeHandler> {
 
         try {
             this.pendingOptions.get(OPTIONS_WAIT_MILLIS, TimeUnit.MILLISECONDS);
-        } catch (InterruptedException | ExecutionException | TimeoutException ignored) {}
+        } catch (InterruptedException | ExecutionException | TimeoutException ignored) {
+            // Options may still be computing; updateOptions() below handles partial results.
+        }
 
         updateOptions();
     }

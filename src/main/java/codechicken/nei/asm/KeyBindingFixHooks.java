@@ -27,7 +27,9 @@ public final class KeyBindingFixHooks {
             if (binding.getKeyCode() == keyCode) {
                 try {
                     pressTimeField.setInt(binding, pressTimeField.getInt(binding) + 1);
-                } catch (Exception ignored) {}
+                } catch (Exception e) {
+                    logger.debug("Failed to update press time for key binding", e);
+                }
             }
         }
 

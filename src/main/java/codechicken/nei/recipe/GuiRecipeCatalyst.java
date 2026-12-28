@@ -174,12 +174,24 @@ public class GuiRecipeCatalyst extends ScrollContainer {
         return null;
     }
 
+    /**
+     * @deprecated Kept for backwards compatibility.
+     */
     @Deprecated
     public static final int ingredientSize = 16;
+    /**
+     * @deprecated Kept for backwards compatibility.
+     */
     @Deprecated
     public static final int ingredientBorder = 1;
+    /**
+     * @deprecated Kept for backwards compatibility.
+     */
     @Deprecated
     public static final int tabBorder = 5;
+    /**
+     * @deprecated Kept for backwards compatibility.
+     */
     @Deprecated
     public static final int fullBorder = ingredientBorder + tabBorder;
 

@@ -140,7 +140,9 @@ public class ItemStackFilterParser {
                         searchText.substring(2, searchText.length() - 1),
                         Pattern.MULTILINE | Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
                 return value -> pattern.matcher(value).find();
-            } catch (PatternSyntaxException ignored) {}
+            } catch (PatternSyntaxException ignored) {
+                // Invalid regex falls back to plain text matching below.
+            }
 
         } else if (!searchText.isEmpty()) {
             final String lowerCase = searchText.toLowerCase();

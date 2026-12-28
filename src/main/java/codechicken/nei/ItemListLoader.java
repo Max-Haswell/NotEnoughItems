@@ -72,7 +72,9 @@ public class ItemListLoader {
             final List<String> tooltip = new ArrayList<>();
             stack.getItem().addInformation(stack, player, tooltip, false);
             return String.join("\n", tooltip);
-        } catch (Throwable ignored) {}
+        } catch (Throwable t) {
+            NEIClientConfig.logger.debug("Failed to get information tooltip for {}", stack, t);
+        }
 
         return "";
     }

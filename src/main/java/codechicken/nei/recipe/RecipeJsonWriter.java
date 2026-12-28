@@ -56,7 +56,10 @@ public class RecipeJsonWriter {
             mEUt = gtRecipe.getField("mEUt");
             mDuration = gtRecipe.getField("mDuration");
             mRecipe = cachedDefaultRecipe.getField("mRecipe");
-        } catch (Exception ignored) {}
+        } catch (Exception e) {
+            // GregTech reflection is optional; absence of GT classes is not an error.
+            NEIClientConfig.logger.debug("GregTech recipe reflection unavailable", e);
+        }
     }
 
     private static final File DUMP_DIR = new File(CommonUtils.getMinecraftDir(), "dumps/recipes");

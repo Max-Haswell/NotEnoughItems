@@ -147,11 +147,17 @@ public class LayoutManager implements IContainerInputHandler, IContainerTooltipH
         }
     }
 
+    /**
+     * @deprecated Kept for backwards compatibility.
+     */
     @Deprecated
     public static int getSideWidth(GuiContainer gui) {
         return gui.width - 3;
     }
 
+    /**
+     * @deprecated Kept for backwards compatibility.
+     */
     @Deprecated
     public static int getLeftSize(GuiContainer gui) {
         return getSideWidth(gui);

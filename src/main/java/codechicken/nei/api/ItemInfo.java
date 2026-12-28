@@ -109,6 +109,9 @@ public class ItemInfo {
         return hiddenItems.contains(stack) || hiddenItemsRules.matches(stack);
     }
 
+    /**
+     * @deprecated Kept for backwards compatibility.
+     */
     @Deprecated
     public static boolean isHidden(Item item) {
         return hiddenItems.containsAll(item);
@@ -452,7 +455,9 @@ public class ItemInfo {
         try {
             final ItemStack pick = mouseoverBlock.getPickBlock(hit, world, x, y, z, player);
             if (pick != null) items.add(pick);
-        } catch (Exception ignored) {}
+        } catch (Exception e) {
+            NEIClientConfig.logger.debug("Failed to get pick block for {}", mouseoverBlock, e);
+        }
 
         if (!items.isEmpty()) return items;
 
@@ -466,7 +471,9 @@ public class ItemInfo {
 
         try {
             items.addAll(mouseoverBlock.getDrops(world, x, y, z, world.getBlockMetadata(x, y, z), 0));
-        } catch (Exception ignored) {}
+        } catch (Exception e) {
+            NEIClientConfig.logger.debug("Failed to get drops for {}", mouseoverBlock, e);
+        }
 
         if (items.isEmpty()) items.add(new ItemStack(mouseoverBlock, 1, world.getBlockMetadata(x, y, z)));
 
@@ -488,6 +495,9 @@ public class ItemInfo {
         return retString;
     }
 
+    /**
+     * @deprecated Use {@link GuiContainerManager#concatenatedDisplayName(ItemStack, boolean)} instead.
+     */
     @Deprecated
     public static String getSearchName(ItemStack stack) {
         return GuiContainerManager.concatenatedDisplayName(stack, true).toLowerCase();

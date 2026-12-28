@@ -23,7 +23,9 @@ public class DefaultHighlightHandler implements IHighlightHandler {
             if (!s.endsWith("Unnamed")) name = s;
 
             if (name != null) currenttip.add(name);
-        } catch (Exception ignored) {}
+        } catch (Exception e) {
+            NEIClientConfig.logger.debug("Failed to get display name for highlight", e);
+        }
 
         if (name != null && stack.getItem() == Items.redstone) {
             int md = world.getBlockMetadata(mop.blockX, mop.blockY, mop.blockZ);

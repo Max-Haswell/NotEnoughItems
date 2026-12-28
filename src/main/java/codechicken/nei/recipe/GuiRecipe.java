@@ -1025,32 +1025,59 @@ public abstract class GuiRecipe<H extends IRecipeHandler> extends GuiContainer i
     }
 
     // some mods reflect this property
+    /**
+     * @deprecated Kept for backwards compatibility; some mods reflect this field.
+     */
     @Deprecated
     private GuiOverlayButton[] overlayButtons = new GuiOverlayButton[0];
 
+    /**
+     * @deprecated Use {@link codechicken.nei.recipe.GuiRecipe#search} instead.
+     */
     @Deprecated
     protected static final RecipeSearchField searchField = search.getSearchField();
 
+    /**
+     * @deprecated Use {@link codechicken.nei.recipe.GuiRecipe#search} instead.
+     */
     @Deprecated
     protected static final Button toggleSearch = search.getToggle();
 
+    /**
+     * @deprecated Use {@link codechicken.nei.recipe.GuiRecipe#search} instead.
+     */
     @Deprecated
     protected static final RestartableTask updateFilter = search.getFilterTask();
 
+    /**
+     * @deprecated Kept for backwards compatibility.
+     */
     @Deprecated
     private GuiButton prevtype;
 
+    /**
+     * @deprecated Kept for backwards compatibility.
+     */
     @Deprecated
     private GuiButton nexttype;
 
+    /**
+     * @deprecated Kept for backwards compatibility.
+     */
     @Deprecated
     public EmptyContainer slotcontainer;
 
+    /**
+     * @deprecated Kept for backwards compatibility.
+     */
     @Deprecated
     public List<GuiButton> getOverlayButtons() {
         return Arrays.asList(this.overlayButtons);
     }
 
+    /**
+     * @deprecated Kept for backwards compatibility.
+     */
     @Deprecated
     public boolean isLimitedToOneRecipe() {
         return false;

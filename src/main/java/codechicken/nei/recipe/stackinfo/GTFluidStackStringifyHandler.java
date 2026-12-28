@@ -170,7 +170,9 @@ public class GTFluidStackStringifyHandler implements IStackStringifyHandler {
         if (playSound != null) {
             try {
                 playSound.setBoolean(null, !pause);
-            } catch (Exception e) {}
+            } catch (Exception e) {
+                NEIClientConfig.logger.debug("Failed to pause item damage sound", e);
+            }
         }
 
     }

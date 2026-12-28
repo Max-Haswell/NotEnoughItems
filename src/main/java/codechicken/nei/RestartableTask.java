@@ -21,7 +21,9 @@ public abstract class RestartableTask {
                 do {
                     while (stopped) try {
                         Thread.sleep(1);
-                    } catch (InterruptedException ignored) {}
+                    } catch (InterruptedException e) {
+                        Thread.currentThread().interrupt();
+                    }
                     if (!restart) execute();
                 } while (!finish());
             }

@@ -27,6 +27,9 @@ public class SearchField extends TextField implements ItemFilterProvider {
     /**
      * Interface for returning a custom filter based on search field text
      */
+    /**
+     * @deprecated Use {@link codechicken.nei.SearchField.ISearchParserProvider} instead.
+     */
     @Deprecated
     public static interface ISearchProvider {
 
@@ -130,6 +133,9 @@ public class SearchField extends TextField implements ItemFilterProvider {
 
     }
 
+    /**
+     * @deprecated Use {@link codechicken.nei.SearchField#searchParser} instead.
+     */
     @Deprecated
     public static List<ISearchProvider> searchProviders = new LinkedList<>();
     public static final SearchTokenParser searchParser = new SearchTokenParser();
@@ -297,7 +303,9 @@ public class SearchField extends TextField implements ItemFilterProvider {
         if (!search.isEmpty()) {
             try {
                 return Pattern.compile(search, Pattern.MULTILINE | Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
-            } catch (PatternSyntaxException ignored) {}
+            } catch (PatternSyntaxException ignored) {
+                // Invalid regex falls back to plain text search below.
+            }
         }
 
         return null;

@@ -14,6 +14,9 @@ import com.google.gson.JsonPrimitive;
 import codechicken.nei.PositionedStack;
 import codechicken.nei.util.NBTJson;
 
+/**
+ * @deprecated Use {@link codechicken.nei.recipe.Recipe.RecipeId} instead.
+ */
 @Deprecated
 public class BookmarkRecipeId {
 

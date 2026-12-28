@@ -261,6 +261,9 @@ public class API {
         KeyManager.registerGameKeyBinding(ident, defaultKey);
     }
 
+    /**
+     * @deprecated Kept for backwards compatibility.
+     */
     @Deprecated
     public static void addHashBind(String ident, int defaultKey) {
         KeyManager.registerKeyBinding(ident, defaultKey);
@@ -398,6 +401,9 @@ public class API {
         return CollapsibleItems.registerGroup(items);
     }
 
+    /**
+     * @deprecated Kept for backwards compatibility.
+     */
     @Deprecated
     public static void addSearchProvider(ISearchProvider provider) {}
 
@@ -527,6 +533,9 @@ public class API {
         BookmarkContainerInfo.registerBookmarkContainerHandler(gui, handler);
     }
 
+    /**
+     * @deprecated Use {@link #addRecipeCatalyst(ItemStack, String)} with a handler ID instead.
+     */
     @Deprecated
     public static void addRecipeCatalyst(List<ItemStack> stacks, IRecipeHandler handler) {
         for (ItemStack stack : stacks) {
@@ -534,6 +543,9 @@ public class API {
         }
     }
 
+    /**
+     * @deprecated Use {@link #addRecipeCatalyst(ItemStack, String)} instead.
+     */
     @Deprecated
     public static void addRecipeCatalyst(List<ItemStack> stacks, String handlerID) {
         for (ItemStack stack : stacks) {
@@ -541,9 +553,15 @@ public class API {
         }
     }
 
+    /**
+     * @deprecated Use {@link #addRecipeCatalyst(ItemStack, String)} with a handler ID instead.
+     */
     @Deprecated
     public static void addRecipeCatalyst(ItemStack stack, Class<? extends IRecipeHandler> handler) {}
 
+    /**
+     * @deprecated Use {@link #addRecipeCatalyst(ItemStack, String)} with a handler ID instead.
+     */
     @Deprecated
     public static void addRecipeCatalyst(List<ItemStack> stacks, Class<? extends IRecipeHandler> handler) {}
 }

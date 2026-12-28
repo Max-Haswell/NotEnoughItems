@@ -68,7 +68,9 @@ public class NEIServerConfig {
                         action -> {
                             PermissionManager.registerPermission("nei.permissions." + action, PermissionLevel.OP);
                         });
-            } catch (ClassNotFoundException ignored) {}
+            } catch (ClassNotFoundException ignored) {
+                // Permission API is an optional dependency; its absence is not an error.
+            }
         }
         loadWorld(world);
     }

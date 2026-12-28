@@ -84,6 +84,9 @@ public class NEIClientConfig {
     public static final File handlerFile = new File(configDir, "handlers.csv");
     public static final File catalystFile = new File(configDir, "catalysts.csv");
 
+    /**
+     * @deprecated Use {@link codechicken.nei.bookmark.BookmarkStorage} instead.
+     */
     @Deprecated
     public static File bookmarkFile;
 

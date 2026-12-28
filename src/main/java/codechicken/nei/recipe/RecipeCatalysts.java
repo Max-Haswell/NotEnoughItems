@@ -286,40 +286,67 @@ public class RecipeCatalysts {
         return false;
     }
 
+    /**
+     * @deprecated Use handler ID based variants instead.
+     */
     @Deprecated
     public static void addRecipeCatalyst(List<ItemStack> stacks, Class<? extends IRecipeHandler> handler) {}
 
+    /**
+     * @deprecated Use handler ID based variants instead.
+     */
     @Deprecated
     public static List<PositionedStack> getRecipeCatalysts(Class<? extends IRecipeHandler> handler) {
         return new ArrayList<>();
     }
 
+    /**
+     * @deprecated Use handler ID based variants instead.
+     */
     @Deprecated
     public static boolean containsCatalyst(Class<? extends IRecipeHandler> handler, ItemStack candidate) {
         return false;
     }
 
+    /**
+     * @deprecated Kept for backwards compatibility.
+     */
     @Deprecated
     public static Map<String, List<PositionedStack>> getPositionedRecipeCatalystMap() {
         return new HashMap<>();
     }
 
+    /**
+     * @deprecated Kept for backwards compatibility.
+     */
     @Deprecated
     public static void updatePosition(int availableHeight, boolean force) {}
 
+    /**
+     * @deprecated Kept for backwards compatibility.
+     */
     @Deprecated
     public static void updatePosition(int availableHeight) {}
 
+    /**
+     * @deprecated Kept for backwards compatibility.
+     */
     @Deprecated
     public static int getHeight() {
         return 1;
     }
 
+    /**
+     * @deprecated Kept for backwards compatibility.
+     */
     @Deprecated
     public static int getColumnCount(int availableHeight, int catalystsSize) {
         return 1;
     }
 
+    /**
+     * @deprecated Kept for backwards compatibility.
+     */
     @Deprecated
     public static int getRowCount(int availableHeight, int catalystsSize) {
         return 1;

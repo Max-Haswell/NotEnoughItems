@@ -232,7 +232,9 @@ public class ItemUntranslator {
                     return (Item.itemRegistry.getNameForObject(stack.getItem()) + ":" + stack.getItemDamage())
                             .toLowerCase();
                 }
-            } catch (Exception e) {}
+            } catch (Exception e) {
+                NEIClientConfig.logger.debug("Failed to untranslate item {}", stack, e);
+            }
         }
 
         return StackInfo.getItemStackGUID(stack);

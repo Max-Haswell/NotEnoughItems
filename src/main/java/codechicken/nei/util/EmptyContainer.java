@@ -39,6 +39,9 @@ public class EmptyContainer extends Container {
         return null; // no shift clicking (scrolling...)
     }
 
+    /**
+     * @deprecated Kept for backwards compatibility.
+     */
     @Deprecated
     public Slot getSlotWithStack(PositionedStack stack, int recipex, int recipey) {
         return null;

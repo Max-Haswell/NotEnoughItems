@@ -17,13 +17,22 @@ public class ItemPanel extends PanelWidget<ItemsPanelGrid> {
     /**
      * Backwards compat :-/
      */
+    /**
+     * @deprecated Kept for backwards compatibility.
+     */
     @SuppressWarnings("unused")
     @Deprecated
     private int itemsPerPage = 0;
 
+    /**
+     * @deprecated Kept for backwards compatibility.
+     */
     @Deprecated
     public static ArrayList<ItemStack> items = new ArrayList<>();
 
+    /**
+     * @deprecated Kept for backwards compatibility.
+     */
     @Deprecated
     public ArrayList<ItemStack> realItems = new ArrayList<>();
 
@@ -36,14 +45,23 @@ public class ItemPanel extends PanelWidget<ItemsPanelGrid> {
     public ItemCraftablesPanel craftablesPanel = new ItemCraftablesPanel();
     protected Button toggleGroups;
 
+    /**
+     * @deprecated Kept for backwards compatibility.
+     */
     @Deprecated
     public static class ItemPanelSlot extends ItemsPanelGridSlot {
 
+        /**
+         * @deprecated Kept for backwards compatibility.
+         */
         @Deprecated
         public ItemPanelSlot(int idx, ItemStack item) {
             this(idx, 0, item);
         }
 
+        /**
+         * @deprecated Kept for backwards compatibility.
+         */
         @Deprecated
         public ItemPanelSlot(int idx) {
             this(idx, 0, ItemPanels.itemPanel.getGrid().getItem(idx));

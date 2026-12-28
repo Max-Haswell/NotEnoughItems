@@ -14,6 +14,9 @@ public class HandlerInfo {
     public static int DEFAULT_WIDTH = 166;
     public static final int DEFAULT_IMAGE_TEXTURE_SIZE = 256;
 
+    /**
+     * @deprecated Kept for backwards compatibility.
+     */
     @Deprecated
     public static int DEFAULT_MAX_PER_PAGE = 1;
 
@@ -50,6 +53,9 @@ public class HandlerInfo {
         this.excludedModId = excludedModId;
     }
 
+    /**
+     * @deprecated Use {@link codechicken.nei.recipe.HandlerInfo.Builder} instead.
+     */
     @Deprecated
     public void setHandlerDimensions(int height, int width, int maxRecipesPerPage) {
         setHandlerDimensions(width, height);
@@ -117,6 +123,9 @@ public class HandlerInfo {
         return this.width;
     }
 
+    /**
+     * @deprecated Use {@link #isMultipleWidgetsAllowed()} instead.
+     */
     @Deprecated
     public int getMaxRecipesPerPage() {
         return this.multipleWidgetsAllowed ? Integer.MAX_VALUE : 1;
@@ -170,6 +179,9 @@ public class HandlerInfo {
         this.showBadge = showBadge;
     }
 
+    /**
+     * @deprecated Use {@link codechicken.nei.recipe.HandlerInfo.Builder} instead.
+     */
     @Deprecated
     public void setUseCustomScroll(boolean useCustomScroll) {
         this.allowOverflowX = useCustomScroll;
@@ -258,6 +270,9 @@ public class HandlerInfo {
             return this;
         }
 
+        /**
+         * @deprecated Use {@link codechicken.nei.recipe.HandlerInfo.Builder} instead.
+         */
         @Deprecated
         public Builder setUseCustomScroll(boolean useCustomScroll) {
             this.info.setUseCustomScroll(useCustomScroll);
@@ -294,6 +309,9 @@ public class HandlerInfo {
             return this;
         }
 
+        /**
+         * @deprecated Use {@link codechicken.nei.recipe.HandlerInfo.Builder} instead.
+         */
         @Deprecated
         public Builder setMaxRecipesPerPage(int maxRecipesPerPage) {
             this.info.multipleWidgetsAllowed = maxRecipesPerPage > 1;

@@ -803,7 +803,9 @@ public class DebugHandlerWidget extends Widget implements IContainerTooltipHandl
 
         try (FileOutputStream output = new FileOutputStream(path)) {
             IOUtils.writeLines(lines, "\n", output, StandardCharsets.UTF_8);
-        } catch (IOException e) {}
+        } catch (IOException e) {
+            NEIClientConfig.logger.error("Failed to write handlers patch file {}", path, e);
+        }
 
         if (this.record != null) {
             updateOverride();

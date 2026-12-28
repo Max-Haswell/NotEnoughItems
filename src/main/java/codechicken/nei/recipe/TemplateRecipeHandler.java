@@ -183,14 +183,23 @@ public abstract class TemplateRecipeHandler implements ICraftingHandler, IUsageH
             return Collections.emptyList();
         }
 
+        /**
+         * @deprecated Kept for backwards compatibility.
+         */
         @Deprecated
         public List<PositionedStack> getCycledIngredients(int cycle, List<PositionedStack> ingredients) {
             return ingredients;
         }
 
+        /**
+         * @deprecated Kept for backwards compatibility.
+         */
         @Deprecated
         public void randomRenderPermutation(List<PositionedStack> stacks, long cycle) {}
 
+        /**
+         * @deprecated Kept for backwards compatibility.
+         */
         @Deprecated
         public void randomRenderPermutation(PositionedStack stack, long cycle) {}
 

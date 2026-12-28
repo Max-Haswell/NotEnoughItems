@@ -50,6 +50,9 @@ import codechicken.nei.util.NEIMouseUtils;
 
 public class BookmarkPanel extends PanelWidget<BookmarkGrid> {
 
+    /**
+     * @deprecated Use {@link codechicken.nei.bookmark.BookmarkItem} instead.
+     */
     @Deprecated
     public static class BookmarkRecipe {
 
@@ -455,7 +458,9 @@ public class BookmarkPanel extends PanelWidget<BookmarkGrid> {
                         src.close();
                         dst.close();
                     }
-                } catch (IOException e) {}
+                } catch (IOException e) {
+                    NEIClientConfig.logger.error("Failed to copy bookmark file backup", e);
+                }
             }
         }
 
@@ -1252,11 +1257,17 @@ public class BookmarkPanel extends PanelWidget<BookmarkGrid> {
         this.recipeChainTooltipLineHandler = null;
     }
 
+    /**
+     * @deprecated Use {@link codechicken.nei.bookmark.BookmarkGrid#addItem} instead.
+     */
     @Deprecated
     public void addItem(ItemStack stack, boolean saveSize) {
         addItem(saveSize ? stack : StackInfo.withAmount(stack, 0));
     }
 
+    /**
+     * @deprecated Use {@link codechicken.nei.bookmark.BookmarkGrid} methods instead.
+     */
     @Deprecated
     public void addOrRemoveItem(ItemStack stack) {
         if (!removeItem(stack, null, BookmarkGrid.DEFAULT_GROUP_ID)) {
@@ -1264,6 +1275,9 @@ public class BookmarkPanel extends PanelWidget<BookmarkGrid> {
         }
     }
 
+    /**
+     * @deprecated Use {@link codechicken.nei.bookmark.BookmarkGrid} methods instead.
+     */
     @Deprecated
     public void addOrRemoveItem(ItemStack stack, String handlerName, List<PositionedStack> ingredients,
             boolean saveIngredients, boolean saveSize) {
@@ -1283,21 +1297,33 @@ public class BookmarkPanel extends PanelWidget<BookmarkGrid> {
         }
     }
 
+    /**
+     * @deprecated Use {@link codechicken.nei.bookmark.BookmarkGrid#addRecipe} instead.
+     */
     @Deprecated
     public void addRecipe(BookmarkRecipe recipe, boolean saveSize) {
         addRecipe(recipe, saveSize, BookmarkGrid.DEFAULT_GROUP_ID);
     }
 
+    /**
+     * @deprecated Use {@link codechicken.nei.bookmark.BookmarkGrid#addRecipe} instead.
+     */
     @Deprecated
     public void addRecipe(BookmarkRecipe recipe, boolean saveSize, int groupId) {
         addRecipe(recipe.getRecipe(), saveSize ? 1 : 0, groupId);
     }
 
+    /**
+     * @deprecated Use {@link codechicken.nei.bookmark.BookmarkGrid} methods instead.
+     */
     @Deprecated
     public void addBookmarkGroup(List<ItemStack> items, BookmarkViewMode viewMode) {
         addGroup(items, viewMode, false);
     }
 
+    /**
+     * @deprecated Use {@link codechicken.nei.bookmark.BookmarkGrid} methods instead.
+     */
     @Deprecated
     public void addBookmarkGroup(List<BookmarkRecipe> recipes, BookmarkViewMode viewMode, boolean crafting) {
         List<Recipe> items = new ArrayList<>();
@@ -1309,6 +1335,9 @@ public class BookmarkPanel extends PanelWidget<BookmarkGrid> {
         addGroup(items, viewMode, crafting);
     }
 
+    /**
+     * @deprecated Use {@link codechicken.nei.recipe.Recipe.RecipeId} instead.
+     */
     @Deprecated
     public BookmarkRecipeId getBookmarkRecipeId(int itemIndex) {
         BookmarkItem item = this.grid.getCalculatedItem(itemIndex);
@@ -1316,6 +1345,9 @@ public class BookmarkPanel extends PanelWidget<BookmarkGrid> {
                 : new BookmarkRecipeId(item.recipeId.getHandlerName(), item.recipeId.getIngredients());
     }
 
+    /**
+     * @deprecated Use {@link codechicken.nei.recipe.Recipe.RecipeId} instead.
+     */
     @Deprecated
     public BookmarkRecipeId getBookmarkRecipeId(ItemStack stackA) {
         BookmarkRecipeId recipeId = null;
@@ -1330,6 +1362,9 @@ public class BookmarkPanel extends PanelWidget<BookmarkGrid> {
         return null;
     }
 
+    /**
+     * @deprecated Use {@link codechicken.nei.bookmark.BookmarkGrid} methods instead.
+     */
     @Deprecated
     public boolean removeBookmarkRecipeId(BookmarkRecipeId recipeId) {
         return false;
