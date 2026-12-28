@@ -57,9 +57,10 @@ public class NEIModContainer extends DummyModContainer {
         final ModMetadata modMetadata = new ModMetadata();
         modMetadata.name = "NotEnoughItems";
         modMetadata.modId = "NotEnoughItems";
-        modMetadata.version = Tags.VERSION;
-        modMetadata.authorList = Arrays.asList("ChickenBones", "mitchej123", "SLPrime");
-        modMetadata.url = "https://github.com/GTNewHorizons/NotEnoughItems";
+        modMetadata.version = "3.0.0";
+        modMetadata.authorList = Arrays.asList("Max_Haswell");
+        modMetadata.credits = "Alexandria - original idea; Original authors: ChickenBones, mitchej123, SLPrime";
+        modMetadata.url = "https://github.com/Max-Haswell/NotEnoughItems";
         modMetadata.description = "Recipe Viewer, Inventory Manager, Item Spawner, Cheats and more; GTNH Version includes many enhancements.";
         return modMetadata;
     }
