@@ -2,13 +2,14 @@
     {
         "modid": "${modId}",
         "name": "${modName}",
-        "version": "${modVersion}",
+        "version": "3.0.0",
         "mcversion": "${minecraftVersion}",
         "description": "Recipe Viewer, Inventory Manager, Item Spawner, Cheats and more; GTNH Version includes many enhancements.",
-        "url": "https://github.com/GTNewHorizons/NotEnoughItems",
-        "credits": "Alexandria - original idea",
+        "url": "https://github.com/Max-Haswell/NotEnoughItems",
+        "credits": "Alexandria - original idea; Original authors: ChickenBones, mitchej123",
         "license": "LGPL-3.0",
-        "authorList": [ "ChickenBones", "mitchej123" ],
+        "authorList": [ "Max_Haswell" ],
+        "originalAuthors": [ "ChickenBones", "mitchej123" ],
         "dependencies": [ "CodeChickenCore" ]
     }
 ]
