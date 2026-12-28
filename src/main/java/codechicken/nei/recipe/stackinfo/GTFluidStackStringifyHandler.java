@@ -124,17 +124,22 @@ public class GTFluidStackStringifyHandler implements IStackStringifyHandler {
 
             } else if (item == AE2FC_FLUID_PACKET.get()) {
                 NBTTagCompound nbtTag = stack.getTagCompound();
-
-                return FluidStack.loadFluidStackFromNBT((NBTTagCompound) nbtTag.getTag("FluidStack"));
+                if (nbtTag != null) {
+                    return FluidStack.loadFluidStackFromNBT((NBTTagCompound) nbtTag.getTag("FluidStack"));
+                }
             } else if (item == AE2FC_FLUID_DROP.get()) {
                 NBTTagCompound nbtTag = stack.getTagCompound();
-                Fluid fluid = FluidRegistry.getFluid(nbtTag.getString("Fluid").toLowerCase());
+                if (nbtTag != null) {
+                    Fluid fluid = FluidRegistry.getFluid(nbtTag.getString("Fluid").toLowerCase());
 
-                if (fluid != null) {
-                    return new FluidStack(fluid, stack.stackSize);
+                    if (fluid != null) {
+                        return new FluidStack(fluid, stack.stackSize);
+                    }
                 }
             }
-        } catch (Exception e) {}
+        } catch (Exception e) {
+            NEIClientConfig.logger.debug("Failed to extract FluidStack from {}", stack, e);
+        }
 
         return null;
     }

@@ -312,11 +312,15 @@ public class RightPanel extends GuiWidget {
     }
 
     protected static String getModId(final ItemStack stack) {
+        if (stack == null || stack.getItem() == null) {
+            return null;
+        }
         try {
-            return GameRegistry.findUniqueIdentifierFor(stack.getItem()).modId;
-        } catch (Exception ignored) {}
-
-        return null;
+            final GameRegistry.UniqueIdentifier uid = GameRegistry.findUniqueIdentifierFor(stack.getItem());
+            return uid != null ? uid.modId : null;
+        } catch (Exception ignored) {
+            return null;
+        }
     }
 
     @Override
