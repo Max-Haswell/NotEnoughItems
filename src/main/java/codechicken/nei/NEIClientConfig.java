@@ -1434,7 +1434,9 @@ public class NEIClientConfig {
         HashSet<String> saveFileNames = new HashSet<>();
         for (SaveFormatComparator save : saves) saveFileNames.add(save.getFileName());
 
-        for (File file : saveDir.listFiles())
+        File[] files = saveDir.listFiles();
+        if (files == null) return;
+        for (File file : files)
             if (file.isDirectory() && !saveFileNames.contains(file.getName())) ObfuscationRun.deleteDir(file, true);
     }
 }

@@ -249,25 +249,25 @@ public class NEIServerConfig {
         try {
             if (!file.exists()) file.createNewFile();
 
-            PrintWriter p = new PrintWriter(file);
-            p.println(
-                    "#Saved in this format for external editing. The format isn't that hard to figure out. If you think you're up to it, modify it here!");
+            try (PrintWriter p = new PrintWriter(file)) {
+                p.println(
+                        "#Saved in this format for external editing. The format isn't that hard to figure out. If you think you're up to it, modify it here!");
 
-            for (ItemStackMap.Entry<Set<String>> entry : bannedItems.entries()) {
-                NBTTagCompound key = InventoryUtils.savePersistant(entry.key, new NBTTagCompound());
-                key.removeTag("Count");
-                if (key.getByte("Damage") == 0) key.removeTag("Damage");
+                for (ItemStackMap.Entry<Set<String>> entry : bannedItems.entries()) {
+                    NBTTagCompound key = InventoryUtils.savePersistant(entry.key, new NBTTagCompound());
+                    key.removeTag("Count");
+                    if (key.getByte("Damage") == 0) key.removeTag("Damage");
 
-                p.print(key.toString());
-                p.print("=[");
-                int i = 0;
-                for (String s : entry.value) {
-                    if (i++ != 0) p.print(", ");
-                    p.print(s);
+                    p.print(key.toString());
+                    p.print("=[");
+                    int i = 0;
+                    for (String s : entry.value) {
+                        if (i++ != 0) p.print(", ");
+                        p.print(s);
+                    }
+                    p.println("]");
                 }
-                p.println("]");
             }
-            p.close();
         } catch (Exception e) {
             throw new RuntimeException(e);
         }

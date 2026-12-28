@@ -170,14 +170,13 @@ public class ItemPanelDumper extends DataDumper {
     }
 
     public void dumpJson(File file) throws IOException {
-        PrintWriter p = new PrintWriter(file);
-        for (ItemStack stack : ItemPanels.itemPanel.getItems()) {
-            NBTTagCompound tag = stack.writeToNBT(new NBTTagCompound());
-            tag.removeTag("Count");
-            p.println(tag);
+        try (PrintWriter p = new PrintWriter(file)) {
+            for (ItemStack stack : ItemPanels.itemPanel.getItems()) {
+                NBTTagCompound tag = stack.writeToNBT(new NBTTagCompound());
+                tag.removeTag("Count");
+                p.println(tag);
+            }
         }
-
-        p.close();
     }
 
     @Override

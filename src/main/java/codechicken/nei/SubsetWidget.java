@@ -539,7 +539,12 @@ public class SubsetWidget extends Button implements ItemFilterProvider {
             return;
         }
 
-        Stream.of(dir.listFiles()).filter(file -> !file.isDirectory()).forEach(file -> {
+        File[] files = dir.listFiles();
+        if (files == null) {
+            return;
+        }
+
+        Stream.of(files).filter(file -> !file.isDirectory()).forEach(file -> {
             ClientHandler.loadSettingsFile(
                     "subsets/" + file.getName(),
                     lines -> parseFile(file.getName(), lines.collect(Collectors.toList())));

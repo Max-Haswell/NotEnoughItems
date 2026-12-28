@@ -59,7 +59,10 @@ public class GuiItemIconDumper extends GuiScreen {
         boxSize = iconSize + borderSize * 2;
 
         if (dir.exists()) {
-            for (File f : dir.listFiles()) if (f.isFile()) f.delete();
+            File[] files = dir.listFiles();
+            if (files != null) {
+                for (File f : files) if (f.isFile()) f.delete();
+            }
         } else dir.mkdirs();
     }
 

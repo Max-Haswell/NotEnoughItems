@@ -63,10 +63,10 @@ public abstract class DataDumper extends Option {
 
     public void dumpTo(File file) throws IOException {
         int mode = getMode();
-        PrintWriter w = new PrintWriter(file);
-        w.println(concat(header()));
-        for (String[] line : dump(mode)) w.println(concat(line));
-        w.close();
+        try (PrintWriter w = new PrintWriter(file)) {
+            w.println(concat(header()));
+            for (String[] line : dump(mode)) w.println(concat(line));
+        }
     }
 
     public static String concat(String[] header) {
@@ -74,7 +74,7 @@ public abstract class DataDumper extends Option {
         for (String s : header) {
             if (sb.length() > 0) sb.append(',');
             if (s == null) s = "null";
-            if (s.indexOf(',') > 0 || s.indexOf('\"') > 0) s = '\"' + s.replace("\"", "\"\"") + '\"';
+            if (s.indexOf(',') >= 0 || s.indexOf('\"') >= 0) s = '\"' + s.replace("\"", "\"\"") + '\"';
             sb.append(s);
         }
         return sb.toString();

@@ -98,7 +98,10 @@ public class RecipeJsonWriter {
 
             if (separate) {
                 if (DUMP_DIR.exists()) {
-                    for (File f : DUMP_DIR.listFiles()) if (f.isFile()) f.delete();
+                    File[] files = DUMP_DIR.listFiles();
+                    if (files != null) {
+                        for (File f : files) if (f.isFile()) f.delete();
+                    }
                 } else DUMP_DIR.mkdirs();
 
                 for (ICraftingHandler handler : handlers) {
