@@ -15,6 +15,7 @@ import codechicken.nei.ItemSorter;
 import codechicken.nei.ItemsGrid;
 import codechicken.nei.ItemsGrid.ItemsGridSlot;
 import codechicken.nei.Label;
+import codechicken.nei.NEIClientConfig;
 import codechicken.nei.NEIClientUtils;
 import codechicken.nei.RestartableTask;
 import codechicken.nei.api.ItemFilter;
