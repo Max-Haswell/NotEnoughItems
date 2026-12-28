@@ -57,7 +57,7 @@ public class NEIModContainer extends DummyModContainer {
         final ModMetadata modMetadata = new ModMetadata();
         modMetadata.name = "NotEnoughItems";
         modMetadata.modId = "NotEnoughItems";
-        modMetadata.version = "15.0.0";
+        modMetadata.version = "16.0.0";
         modMetadata.logoFile = "assets/nei/logo.png";
         modMetadata.authorList = Arrays.asList("Max_Haswell");
         modMetadata.credits = "Alexandria - original idea; Original authors: ChickenBones, mitchej123, SLPrime";
