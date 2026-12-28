@@ -520,7 +520,7 @@ public abstract class TemplateRecipeHandler implements ICraftingHandler, IUsageH
                         return handler;
                     }
                 }
-                NEIClientConfig.logger.info(
+                NEIClientConfig.logger.debug(
                         "failed to load catalyst handler, implement `loadTransferRects` for your handler "
                                 + handler.getClass().getName());
             }
