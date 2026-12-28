@@ -998,8 +998,8 @@ public class BookmarkGrid extends ItemsGrid<BookmarksGridSlot, BookmarkGrid.Book
         final BookmarkGroup overGroup = getGroup(overGroupId);
         int absoluteSlotIndex = (this.page * this.rows + overRowIndex) * this.columns;
 
-        if (sortableItem.isCollapsedRecipe && sortableItem.bookmarkItem.groupId != overGroupId || overGroup.collapsed
-                || overGroup.viewMode == BookmarkViewMode.DEFAULT) {
+        if (overGroup == null || sortableItem.isCollapsedRecipe && sortableItem.bookmarkItem.groupId != overGroupId
+                || overGroup.collapsed || overGroup.viewMode == BookmarkViewMode.DEFAULT) {
             return;
         }
 
@@ -1032,7 +1032,13 @@ public class BookmarkGrid extends ItemsGrid<BookmarksGridSlot, BookmarkGrid.Book
             final int itemIndex = this.gridGenerator.slotToItem.get(absoluteSlotIndex);
             final List<Integer> sortedIndexes = new ArrayList<>(this.gridGenerator.slotToItem.values());
             BookmarkItem bookmarkItem = getCalculatedItem(itemIndex);
+            if (bookmarkItem == null) {
+                return;
+            }
             final BookmarkGroup group = getGroup(bookmarkItem.groupId);
+            if (group == null) {
+                return;
+            }
             final int sortIndex = sortedIndexes.indexOf(itemIndex);
 
             if (sortIndex == -1 || sortableItem.items.contains(itemIndex)
