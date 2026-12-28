@@ -450,13 +450,10 @@ public class BookmarkPanel extends PanelWidget<BookmarkGrid> {
 
                 try {
                     if (bookmarkFile.createNewFile()) {
-                        InputStream src = new FileInputStream(defaultBookmarks);
-                        OutputStream dst = new FileOutputStream(bookmarkFile);
-
-                        IOUtils.copy(src, dst);
-
-                        src.close();
-                        dst.close();
+                        try (InputStream src = new FileInputStream(defaultBookmarks);
+                                OutputStream dst = new FileOutputStream(bookmarkFile)) {
+                            IOUtils.copy(src, dst);
+                        }
                     }
                 } catch (IOException e) {
                     NEIClientConfig.logger.error("Failed to copy bookmark file backup", e);

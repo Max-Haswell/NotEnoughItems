@@ -126,19 +126,19 @@ public class GuiPanelSettings extends GuiScreenWidget {
                 final Point mouse = GuiDraw.getMousePosition();
                 Point drag = new Point(mouse.x - dragDown.x, mouse.y - dragDown.y);
 
-                if (dragDir == "left") {
+                if ("left".equals(dragDir)) {
                     paddingLeft = Math
                             .min(Math.max(0, margin.w - paddingRight - minWidth), Math.max(0, paddingLeft + drag.x));
-                } else if (dragDir == "right") {
+                } else if ("right".equals(dragDir)) {
                     paddingRight = Math
                             .min(Math.max(0, margin.w - paddingLeft - minWidth), Math.max(0, paddingRight - drag.x));
-                } else if (dragDir == "top") {
+                } else if ("top".equals(dragDir)) {
                     paddingTop = Math
                             .min(Math.max(0, margin.h - paddingBottom - minHeight), Math.max(0, paddingTop + drag.y));
-                } else if (dragDir == "bottom") {
+                } else if ("bottom".equals(dragDir)) {
                     paddingBottom = Math
                             .min(Math.max(0, margin.h - paddingTop - minHeight), Math.max(0, paddingBottom - drag.y));
-                } else if (dragDir == "move") {
+                } else if ("move".equals(dragDir)) {
                     int width = margin.w - paddingRight - paddingLeft;
                     int height = margin.h - paddingTop - paddingBottom;
 

@@ -560,22 +560,18 @@ public class NEIServerUtils {
 
     public static NBTTagCompound readNBT(File file) throws IOException {
         if (!file.exists()) return null;
-        FileInputStream in = new FileInputStream(file);
-        NBTTagCompound tag;
-        try {
-            tag = CompressedStreamTools.readCompressed(in);
+        try (FileInputStream in = new FileInputStream(file)) {
+            return CompressedStreamTools.readCompressed(in);
         } catch (ZipException e) {
-            if (e.getMessage().equals("Not in GZIP format")) tag = CompressedStreamTools.read(file);
+            if ("Not in GZIP format".equals(e.getMessage())) return CompressedStreamTools.read(file);
             else throw e;
         }
-        in.close();
-        return tag;
     }
 
     public static void writeNBT(NBTTagCompound tag, File file) throws IOException {
-        FileOutputStream out = new FileOutputStream(file);
-        CompressedStreamTools.writeCompressed(tag, out);
-        out.close();
+        try (FileOutputStream out = new FileOutputStream(file)) {
+            CompressedStreamTools.writeCompressed(tag, out);
+        }
     }
 
     public static int divideCeil(int numerator, int denominator) {

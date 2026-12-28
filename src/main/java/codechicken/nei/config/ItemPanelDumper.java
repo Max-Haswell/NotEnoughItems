@@ -164,7 +164,9 @@ public class ItemPanelDumper extends DataDumper {
         NBTTagCompound tag = new NBTTagCompound();
         tag.setTag("list", list);
 
-        CompressedStreamTools.writeCompressed(tag, new FileOutputStream(file));
+        try (FileOutputStream out = new FileOutputStream(file)) {
+            CompressedStreamTools.writeCompressed(tag, out);
+        }
     }
 
     public void dumpJson(File file) throws IOException {

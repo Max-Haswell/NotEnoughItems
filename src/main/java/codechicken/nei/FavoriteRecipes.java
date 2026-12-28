@@ -167,13 +167,10 @@ public class FavoriteRecipes {
             if (defaultFavorites.exists()) {
                 try {
                     if (favoriteFile.createNewFile()) {
-                        InputStream src = new FileInputStream(defaultFavorites);
-                        OutputStream dst = new FileOutputStream(favoriteFile);
-
-                        IOUtils.copy(src, dst);
-
-                        src.close();
-                        dst.close();
+                        try (InputStream src = new FileInputStream(defaultFavorites);
+                                OutputStream dst = new FileOutputStream(favoriteFile)) {
+                            IOUtils.copy(src, dst);
+                        }
                     }
                 } catch (IOException e) {
                     NEIClientConfig.logger.error("Failed to copy favorites file backup", e);
