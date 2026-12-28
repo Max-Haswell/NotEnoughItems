@@ -1,13 +1,13 @@
 // Add your dependencies here
 dependencies {
-    api('com.github.GTNewHorizons:CodeChickenCore:1.4.22:dev')
-    devOnlyNonPublishable('com.github.GTNewHorizons:GTNHLib:0.12.12:dev')
+    api('com.github.Max-Haswell:CodeChickenCore:v3')
+    devOnlyNonPublishable('com.github.Max-Haswell:GTNHLib:v10')
 
     shadowImplementation('org.apache.commons:commons-csv:1.10.0')
 
     compileOnly('maven.modrinth:forge-essentials:7.5.1')
     compileOnly('com.cardinalstar.cubicchunks:CubicChunks1710:v0.1.14-alpha:dev')
-    compileOnly('com.github.GTNewHorizons:Angelica:2.2.50:dev') { transitive = false }
+    compileOnly('com.github.Max-Haswell:Angelica:v26') { transitive = false }
     compileOnly('com.github.GTNewHorizons:Controlling:2.2.6:dev') { transitive = false }
 
     antlr('org.antlr:antlr4:4.13.2')
@@ -20,5 +20,5 @@ dependencies {
     testRuntimeOnly('org.junit.platform:junit-platform-launcher')
     testRuntimeOnly("org.lwjgl.lwjgl:lwjgl:2.9.3");
 
-    compileOnly("com.github.GTNewHorizons:GTNHLib:0.12.12") { transitive = false }
+    compileOnly("com.github.Max-Haswell:GTNHLib:v10") { transitive = false }
 }

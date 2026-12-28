@@ -2,6 +2,10 @@
 
 repositories {
     maven {
+        name = "JitPack"
+        url = "https://jitpack.io"
+    }
+    maven {
         name = "Modrinth"
         url = "https://api.modrinth.com/maven"
     }
