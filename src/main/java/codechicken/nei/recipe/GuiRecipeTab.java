@@ -187,8 +187,7 @@ public abstract class GuiRecipeTab extends Widget {
             url = fromJar ? GuiRecipeTab.class.getResource("/assets/nei/csv/handlers.csv")
                     : NEIClientConfig.handlerFile.toURI().toURL();
         } catch (MalformedURLException e) {
-            NEIClientConfig.logger.info("Invalid URL for handlers csv (via config).");
-            e.printStackTrace();
+            NEIClientConfig.logger.info("Invalid URL for handlers csv (via config).", e);
             return;
         }
 
@@ -249,8 +248,7 @@ public abstract class GuiRecipeTab extends Widget {
                 NEIClientConfig.logger.info("Loaded " + handler);
             }
         } catch (Exception e) {
-            NEIClientConfig.logger.info("Error parsing CSV");
-            e.printStackTrace();
+            NEIClientConfig.logger.info("Error parsing CSV", e);
         }
 
         handlerMap.keySet().removeAll(handlerRemoverFromIMC);

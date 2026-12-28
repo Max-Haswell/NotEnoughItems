@@ -19,6 +19,7 @@ import net.minecraft.nbt.NBTTagCompound;
 
 import codechicken.lib.inventory.InventoryUtils;
 import codechicken.nei.FastTransferManager;
+import codechicken.nei.NEIClientConfig;
 import codechicken.nei.NEIClientUtils;
 import codechicken.nei.PositionedStack;
 import codechicken.nei.ServerSync;
@@ -471,7 +472,7 @@ public class DefaultOverlayHandler implements IOverlayHandler {
                     .invoke(aStack.getItem(), aStack);
             return (int) toolStats.getClass().getMethod("getToolDamagePerContainerCraft").invoke(toolStats);
         } catch (Throwable th) {
-            th.printStackTrace();
+            NEIClientConfig.logger.error("Failed to query tool damage per container craft for {}", aStack, th);
         }
 
         return 0;

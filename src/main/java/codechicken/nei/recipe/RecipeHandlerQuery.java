@@ -115,7 +115,7 @@ public class RecipeHandlerQuery<T extends IRecipeHandler> {
         for (String message : errorMessage) {
             NEIClientConfig.logger.error(message);
         }
-        t.printStackTrace();
+        NEIClientConfig.logger.error("Recipe lookup error", t);
     }
 
     private void displayRecipeLookupError() {

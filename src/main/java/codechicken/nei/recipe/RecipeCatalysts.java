@@ -112,8 +112,7 @@ public class RecipeCatalysts {
             url = fromJar ? RecipeCatalysts.class.getResource("/assets/nei/csv/catalysts.csv")
                     : catalystFile.toURI().toURL();
         } catch (MalformedURLException e) {
-            NEIClientConfig.logger.warn("Invalid URL for catalysts csv (via config).");
-            e.printStackTrace();
+            NEIClientConfig.logger.warn("Invalid URL for catalysts csv (via config).", e);
             return;
         }
 
@@ -170,8 +169,7 @@ public class RecipeCatalysts {
                 addOrPut(calculatedCatalysts, handlerID, catalystInfo, !fromJar);
             }
         } catch (Exception e) {
-            NEIClientConfig.logger.warn("Error parsing CSV");
-            e.printStackTrace();
+            NEIClientConfig.logger.warn("Error parsing CSV", e);
         }
 
         if (fromJar) {
