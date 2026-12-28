@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 
+import java.lang.reflect.Field;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.Set;
@@ -19,6 +20,16 @@ import codechicken.nei.recipe.Recipe.RecipeId;
 @DisplayName("Crafting tree graph")
 class CraftingTreeGraphTest {
 
+    private static void setField(Object target, String name, Object value) {
+        try {
+            final Field field = target.getClass().getDeclaredField(name);
+            field.setAccessible(true);
+            field.set(target, value);
+        } catch (ReflectiveOperationException e) {
+            throw new AssertionError("Failed to set field " + name, e);
+        }
+    }
+
     @Test
     @DisplayName("rebuild populates roots, items, missing caches and calls math.refresh()")
     void rebuildPopulatesCaches() {
@@ -26,13 +37,13 @@ class CraftingTreeGraphTest {
         final ItemTreeSlot root = mock(ItemTreeSlot.class);
         final ItemTreeSlot childMissing = mock(ItemTreeSlot.class);
         final ItemTreeSlot childSatisfied = mock(ItemTreeSlot.class);
-        childMissing.leftAmount = 3;
-        childSatisfied.leftAmount = 0;
+        setField(childMissing, "leftAmount", 3L);
+        setField(childSatisfied, "leftAmount", 0L);
 
-        math.rootSlots = Collections.singletonList(root);
-        math.items = Arrays.asList(root, childMissing, childSatisfied);
-        math.parentOf = Collections.singletonMap(childMissing, root);
-        math.childrenOf = Collections.singletonMap(root, Arrays.asList(childMissing, childSatisfied));
+        setField(math, "rootSlots", Collections.singletonList(root));
+        setField(math, "items", Arrays.asList(root, childMissing, childSatisfied));
+        setField(math, "parentOf", Collections.singletonMap(childMissing, root));
+        setField(math, "childrenOf", Collections.singletonMap(root, Arrays.asList(childMissing, childSatisfied)));
 
         final CraftingTreeGraph graph = new CraftingTreeGraph();
         graph.rebuild(math);
@@ -61,12 +72,12 @@ class CraftingTreeGraphTest {
         childItem.recipeId = rChild;
 
         final ItemTreeSlot edge1 = mock(ItemTreeSlot.class);
-        edge1.ingrItem = parentItem;
-        edge1.prefItem = rootItem;
+        setField(edge1, "ingrItem", parentItem);
+        setField(edge1, "prefItem", rootItem);
 
         final ItemTreeSlot edge2 = mock(ItemTreeSlot.class);
-        edge2.ingrItem = rootItem;
-        edge2.prefItem = childItem;
+        setField(edge2, "ingrItem", rootItem);
+        setField(edge2, "prefItem", childItem);
 
         final CraftingTreeGraph graph = new CraftingTreeGraph();
         graph.items.add(edge1);
