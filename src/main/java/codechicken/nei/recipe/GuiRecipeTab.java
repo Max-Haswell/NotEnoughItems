@@ -261,10 +261,10 @@ public abstract class GuiRecipeTab extends Widget {
             Set<String> handlerIds = new HashSet<>(handlerMap.keySet());
             handlerAdderFromIMC.keySet().forEach(handlerName -> {
                 if (!handlerIds.contains(handlerName)) {
-                    NEIClientConfig.logger.warn("Could not find a registered handlerID that matches " + handlerName);
+                    NEIClientConfig.logger.debug("Could not find a registered handlerID that matches " + handlerName);
                     handlerIds.forEach(handler -> {
                         if (handler.equalsIgnoreCase(handlerName)) {
-                            NEIClientConfig.logger.warn("  -- Did you mean: " + handler);
+                            NEIClientConfig.logger.debug("  -- Did you mean: " + handler);
                         }
                     });
                 }
