@@ -5,6 +5,7 @@ import java.io.File;
 import net.minecraft.nbt.NBTTagCompound;
 
 import codechicken.lib.config.ConfigTagParent;
+import codechicken.nei.NEIClientConfig;
 import codechicken.nei.NEIServerUtils;
 
 public class ConfigSet {
@@ -30,7 +31,7 @@ public class ConfigSet {
             if (!nbtFile.exists()) nbtFile.createNewFile();
             if (nbtFile.length() > 0) nbt = NEIServerUtils.readNBT(nbtFile);
         } catch (Exception e) {
-            e.printStackTrace();
+            NEIClientConfig.logger.error("Failed to load NBT from {}", nbtFile, e);
         }
     }
 
@@ -38,7 +39,7 @@ public class ConfigSet {
         try {
             NEIServerUtils.writeNBT(nbt, nbtFile);
         } catch (Exception e) {
-            e.printStackTrace();
+            NEIClientConfig.logger.error("Failed to save NBT to {}", nbtFile, e);
         }
     }
 }

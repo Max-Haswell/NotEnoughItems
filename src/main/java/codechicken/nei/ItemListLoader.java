@@ -369,7 +369,7 @@ public class ItemListLoader {
                         .get();
             } catch (InterruptedException | ExecutionException e) {
                 filtered = new ArrayList<>();
-                e.printStackTrace();
+                NEIClientConfig.logger.error("Failed to filter item list", e);
                 stop();
             }
 

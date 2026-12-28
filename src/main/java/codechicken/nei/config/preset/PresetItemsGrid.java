@@ -59,7 +59,7 @@ public abstract class PresetItemsGrid extends ItemsGrid<PresetItemsGrid.PresetsG
                         .get();
             } catch (InterruptedException | ExecutionException e) {
                 filtered = new ArrayList<>();
-                e.printStackTrace();
+                NEIClientConfig.logger.error("Failed to filter preset items", e);
                 stop();
             }
 

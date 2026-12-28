@@ -702,7 +702,7 @@ public class SubsetWidget extends Button implements ItemFilterProvider {
 
                 calculateVisibility(root);
             } catch (Throwable e) {
-                e.printStackTrace();
+                NEIClientConfig.logger.error("Failed to update subset widget", e);
             }
 
             SearchField.searchParser.clearCache();
