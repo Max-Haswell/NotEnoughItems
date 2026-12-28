@@ -609,8 +609,7 @@ public class NEIClientUtils extends NEIServerUtils {
         String stackTrace = cause + sw;
         if (buffer.contains(stackTrace)) return;
 
-        System.err.println("Error while rendering: " + cause + " (" + e.getMessage() + ")");
-        e.printStackTrace();
+        NEIClientConfig.logger.error("Error while rendering: {} ({})", cause, e.getMessage(), e);
         buffer.add(stackTrace);
     }
 

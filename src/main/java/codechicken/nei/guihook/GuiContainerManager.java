@@ -391,8 +391,7 @@ public class GuiContainerManager {
             if (!checkMatrixStack()) throw new IllegalStateException("Modelview matrix stack too deep");
             if (Tessellator.instance.isDrawing) throw new IllegalStateException("Still drawing");
         } catch (Exception e) {
-            System.err.println("Error while rendering: " + itemstack + " (" + e.getMessage() + ")");
-            e.printStackTrace();
+            NEIClientConfig.logger.error("Error while rendering: {} ({})", itemstack, e.getMessage(), e);
 
             restoreMatrixStack();
             if (Tessellator.instance.isDrawing) Tessellator.instance.draw();
@@ -438,8 +437,7 @@ public class GuiContainerManager {
             if (!checkMatrixStack()) throw new IllegalStateException("Modelview matrix stack too deep");
             if (Tessellator.instance.isDrawing) throw new IllegalStateException("Still drawing");
         } catch (Exception e) {
-            System.err.println("Error while rendering: " + stack + " (" + e.getMessage() + ")");
-            e.printStackTrace();
+            NEIClientConfig.logger.error("Error while rendering: {} ({})", stack, e.getMessage(), e);
 
             restoreMatrixStack();
             if (Tessellator.instance.isDrawing) Tessellator.instance.draw();
@@ -984,8 +982,7 @@ public class GuiContainerManager {
             try {
                 keyTyped(c, k);
             } catch (IndexOutOfBoundsException e) {
-                System.err.println("Caught out of bounds exception pressing " + c + " " + k);
-                e.printStackTrace();
+                NEIClientConfig.logger.error("Caught out of bounds exception pressing {} {}", c, k, e);
             }
         }
 
