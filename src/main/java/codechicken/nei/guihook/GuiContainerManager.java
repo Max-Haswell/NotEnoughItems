@@ -345,42 +345,66 @@ public class GuiContainerManager {
 
     public static void drawItem(int offsetX, int offsetY, ItemStack itemstack, FontRenderer fontRenderer,
             boolean smallAmount, String quantity) {
+        final float zLevel = drawItems.zLevel += 100F;
+        enableMatrixStackLogging();
+        enable3DRender();
 
-        safeItemRenderContext(itemstack, offsetX, offsetY, fontRenderer, () -> {
-            float scale = smallAmount ? 0.5f : 1f;
-            String stackSize = quantity;
+        try {
+            if (renderingErrorItems.contains(itemstack)) {
+                drawItems.renderItemIntoGUI(fontRenderer, renderEngine, new ItemStack(Blocks.fire), offsetX, offsetY);
+            } else {
+                float scale = smallAmount ? 0.5f : 1f;
+                String stackSize = quantity;
 
-            if (stackSize == null) {
-                if (itemstack.stackSize > 1) {
+                if (stackSize == null) {
+                    if (itemstack.stackSize > 1) {
 
-                    if (NEIClientConfig.getBooleanSetting("inventory.dynamicFontSize")) {
-                        stackSize = ReadableNumberConverter.INSTANCE.toWideReadableForm(itemstack.stackSize);
+                        if (NEIClientConfig.getBooleanSetting("inventory.dynamicFontSize")) {
+                            stackSize = ReadableNumberConverter.INSTANCE.toWideReadableForm(itemstack.stackSize);
 
-                        if (stackSize.length() == 3) {
-                            scale = 0.8f;
-                        } else if (stackSize.length() == 4) {
-                            scale = 0.6f;
-                        } else if (stackSize.length() > 4) {
-                            scale = 0.5f;
+                            if (stackSize.length() == 3) {
+                                scale = 0.8f;
+                            } else if (stackSize.length() == 4) {
+                                scale = 0.6f;
+                            } else if (stackSize.length() > 4) {
+                                scale = 0.5f;
+                            }
+                        } else {
+                            stackSize = String.valueOf(itemstack.stackSize);
                         }
-                    } else {
-                        stackSize = String.valueOf(itemstack.stackSize);
-                    }
 
-                } else {
+                    } else {
+                        stackSize = "";
+                    }
+                }
+
+                drawItems.renderItemAndEffectIntoGUI(fontRenderer, renderEngine, itemstack, offsetX, offsetY);
+
+                if (scale != 1f && !stackSize.isEmpty()) {
+                    drawBigStackSize(offsetX, offsetY, stackSize, scale);
                     stackSize = "";
                 }
+
+                drawItems.renderItemOverlayIntoGUI(fontRenderer, renderEngine, itemstack, offsetX, offsetY, stackSize);
             }
 
-            drawItems.renderItemAndEffectIntoGUI(fontRenderer, renderEngine, itemstack, offsetX, offsetY);
+            if (!checkMatrixStack()) throw new IllegalStateException("Modelview matrix stack too deep");
+            if (Tessellator.instance.isDrawing) throw new IllegalStateException("Still drawing");
+        } catch (Exception e) {
+            System.err.println("Error while rendering: " + itemstack + " (" + e.getMessage() + ")");
+            e.printStackTrace();
 
-            if (scale != 1f && !stackSize.isEmpty()) {
-                drawBigStackSize(offsetX, offsetY, stackSize, scale);
-                stackSize = "";
-            }
+            restoreMatrixStack();
+            if (Tessellator.instance.isDrawing) Tessellator.instance.draw();
 
-            drawItems.renderItemOverlayIntoGUI(fontRenderer, renderEngine, itemstack, offsetX, offsetY, stackSize);
-        });
+            drawItems.zLevel = zLevel;
+            drawItems.renderItemIntoGUI(fontRenderer, renderEngine, new ItemStack(Blocks.fire), offsetX, offsetY);
+            renderingErrorItems.add(itemstack);
+        }
+
+        enable2DRender();
+        disableMatrixStackLogging();
+        drawItems.zLevel = zLevel - 100;
     }
 
     // copy from appeng.client.render.AppEngRenderItem
