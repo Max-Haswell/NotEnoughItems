@@ -13,6 +13,7 @@ import net.minecraftforge.fluids.FluidStack;
 import com.google.common.base.Supplier;
 import com.google.common.base.Suppliers;
 
+import codechicken.nei.NEIClientConfig;
 import codechicken.nei.api.IStackStringifyHandler;
 import codechicken.nei.item.ItemFluidDisplay;
 import cpw.mods.fml.common.registry.GameRegistry;

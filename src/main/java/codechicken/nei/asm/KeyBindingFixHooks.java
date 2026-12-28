@@ -6,10 +6,14 @@ import java.util.List;
 
 import net.minecraft.client.settings.KeyBinding;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 import cpw.mods.fml.relauncher.ReflectionHelper;
 
 public final class KeyBindingFixHooks {
 
+    private static final Logger logger = LogManager.getLogger(KeyBindingFixHooks.class);
     private static volatile boolean initialized;
     private static Field keybindArrayField;
     private static Field pressedField;
