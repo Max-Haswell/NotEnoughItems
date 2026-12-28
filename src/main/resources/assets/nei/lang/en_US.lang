@@ -90,6 +90,13 @@ nei.bookmark.tree.toolbar.screenshot=Save tree as image
 nei.bookmark.tree.screenshot.fbo_unsupported=Could not save crafting tree screenshot: framebuffers are not supported
 
 nei.inventory.search.placeholder=Search...
+nei.inventory.search.tooltip.header=Search Syntax (Shift):
+nei.inventory.search.tooltip.or=a | b  - Match either
+nei.inventory.search.tooltip.not=-a     - Exclude term
+nei.inventory.search.tooltip.regex=r/exp/ - Regex pattern
+nei.inventory.search.tooltip.mod=@mod   - Filter by mod
+nei.inventory.search.tooltip.tooltip=#text  - Filter by tooltip
+nei.inventory.search.tooltip.oredict=$dict  - Filter by OreDict
 nei.itempanel.quantity.default=One stack
 nei.itempanel.loading=Loading Item List...
 nei.itempanel.deleteItem=Delete Item

@@ -390,4 +390,18 @@ public class SearchField extends TextField implements ItemFilterProvider {
         }
         return false;
     }
+
+    @Override
+    public List<String> handleTooltip(int mx, int my, List<String> tooltip) {
+        if (contains(mx, my) && NEIClientUtils.shiftKey()) {
+            tooltip.add(NEIClientUtils.translate("inventory.search.tooltip.header"));
+            tooltip.add(NEIClientUtils.translate("inventory.search.tooltip.or"));
+            tooltip.add(NEIClientUtils.translate("inventory.search.tooltip.not"));
+            tooltip.add(NEIClientUtils.translate("inventory.search.tooltip.regex"));
+            tooltip.add(NEIClientUtils.translate("inventory.search.tooltip.mod"));
+            tooltip.add(NEIClientUtils.translate("inventory.search.tooltip.tooltip"));
+            tooltip.add(NEIClientUtils.translate("inventory.search.tooltip.oredict"));
+        }
+        return tooltip;
+    }
 }

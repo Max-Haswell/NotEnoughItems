@@ -513,3 +513,11 @@ nei.presets.mode.group.tip=Создать пользовательскую гр�
 nei.presets.mode.group.char=Г
 
 nei.itemzoom.toggle=Используйте %s для переключения увеличения предмета
+
+nei.inventory.search.tooltip.header=Синтаксис поиска (Shift):
+nei.inventory.search.tooltip.or=a | b  - Любое из условий
+nei.inventory.search.tooltip.not=-a     - Исключить
+nei.inventory.search.tooltip.regex=r/exp/ - Регулярное выражение
+nei.inventory.search.tooltip.mod=@mod   - По моду
+nei.inventory.search.tooltip.tooltip=#text  - По описанию
+nei.inventory.search.tooltip.oredict=$dict  - По OreDict
