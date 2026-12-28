@@ -168,12 +168,16 @@ public class NEIServerUtils {
 
     public static void advanceDisabledTimes(World world) {
         int dim = CommonUtils.getDimension(world);
-        int hour = (int) (getTime(world) % 24000) / 1000;
+        int hour = (int) (getTime(world) % 24000L) / 1000;
         int newhour = hour;
-        while (NEIServerConfig.isActionDisabled(dim, NEIActions.timeZones[newhour / 6]))
+        int attempts = 0;
+        while (attempts < NEIActions.timeZones.length
+                && NEIServerConfig.isActionDisabled(dim, NEIActions.timeZones[(newhour / 6) % NEIActions.timeZones.length])) {
             newhour = ((newhour / 6 + 1) % 4) * 6;
+            attempts++;
+        }
 
-        if (newhour != hour) setHourForward(world, newhour, false);
+        if (newhour != hour && attempts < NEIActions.timeZones.length) setHourForward(world, newhour, false);
     }
 
     public static boolean canItemFitInInventory(EntityPlayer player, ItemStack itemstack) {
