@@ -81,9 +81,7 @@ public class HandlerDumper extends DataDumper {
 
     public void dumpJson(File file) throws IOException {
         final String[] header = header();
-        final FileWriter writer;
-        try {
-            writer = new FileWriter(file);
+        try (FileWriter writer = new FileWriter(file)) {
             for (String[] list : dump(getMode())) {
                 NBTTagCompound tag = new NBTTagCompound();
                 for (int i = 0; i < header.length; i++) {
@@ -91,7 +89,6 @@ public class HandlerDumper extends DataDumper {
                 }
                 IOUtils.write(NBTJson.toJson(tag) + "\n", writer);
             }
-            writer.close();
         } catch (IOException e) {
             NEIClientConfig.logger.error("Failed to save dump handler list to file {}", file, e);
         }

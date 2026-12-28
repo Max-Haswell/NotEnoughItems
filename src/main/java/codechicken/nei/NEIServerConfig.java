@@ -220,11 +220,11 @@ public class NEIServerConfig {
             saveBannedItems();
             return;
         }
-        try {
-            FileReader r = new FileReader(file);
+        try (FileReader r = new FileReader(file)) {
             int line = 0;
             for (String s : IOUtils.readLines(r)) {
-                if (s.charAt(0) == '#' || s.trim().isEmpty()) continue;
+                line++;
+                if (s.trim().isEmpty() || s.charAt(0) == '#') continue;
                 int delim = s.lastIndexOf('=');
                 if (delim < 0) {
                     logger.error("line " + line + ": Missing =");
@@ -239,7 +239,6 @@ public class NEIServerConfig {
                     logger.error("line " + line + ": " + e.getMessage());
                 }
             }
-            r.close();
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
