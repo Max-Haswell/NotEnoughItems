@@ -298,6 +298,9 @@ public class SortableItem {
     private int getInsertIndex(Predicate<BookmarkItem> filter, boolean moveAfter) {
         final int[] indexes = IntStream.range(0, this.grid.bookmarkItems.size())
                 .filter(index -> filter.test(this.grid.bookmarkItems.get(index))).toArray();
+        if (indexes.length == 0) {
+            return moveAfter ? this.grid.bookmarkItems.size() : 0;
+        }
         return moveAfter ? indexes[indexes.length - 1] + 1 : indexes[0];
     }
 
