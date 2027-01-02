@@ -112,15 +112,19 @@ public abstract class GuiRecipeTab extends Widget {
     public void addTooltips(List<String> tooltip) {
         tooltip.add(handler.getRecipeTabName().trim());
         String handlerMod = getHandlerMod(handlerName, handlerID);
+        boolean unknownHandlerMod = handlerMod.equals("Unknown");
 
-        if (handlerMod.equals("Unknown") || NEIClientUtils.shiftKey()) {
+        if (unknownHandlerMod || NEIClientUtils.shiftKey()) {
             tooltip.add("");
-            tooltip.add(EnumChatFormatting.GRAY + "HandlerName: " + handlerName);
-            tooltip.add(EnumChatFormatting.GRAY + "HandlerID: " + handlerID);
-            tooltip.add(EnumChatFormatting.GRAY + "HandlerOrder: " + NEIClientConfig.getHandlerOrder(handler));
+            tooltip.add(EnumChatFormatting.GRAY + NEIClientUtils.translate("recipe.tab.handler_name") + ": "
+                    + ("Unknown".equals(handlerName) ? NEIClientUtils.translate("recipe.tab.unknown") : handlerName));
+            tooltip.add(EnumChatFormatting.GRAY + NEIClientUtils.translate("recipe.tab.handler_id") + ": " + handlerID);
+            tooltip.add(EnumChatFormatting.GRAY + NEIClientUtils.translate("recipe.tab.handler_order") + ": "
+                    + NEIClientConfig.getHandlerOrder(handler));
         }
 
-        tooltip.add(EnumChatFormatting.BLUE + handlerMod);
+        tooltip.add(EnumChatFormatting.BLUE
+                + (unknownHandlerMod ? NEIClientUtils.translate("recipe.tab.unknown") : handlerMod));
     }
 
     public abstract boolean onButtonPress(boolean rightclick);

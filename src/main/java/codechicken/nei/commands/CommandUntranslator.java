@@ -10,6 +10,7 @@ import net.minecraft.util.EnumChatFormatting;
 
 import codechicken.nei.ItemList;
 import codechicken.nei.NEIClientConfig;
+import codechicken.nei.NEIClientUtils;
 import codechicken.nei.util.ItemUntranslator;
 
 public class CommandUntranslator extends CommandBase {
@@ -21,7 +22,7 @@ public class CommandUntranslator extends CommandBase {
 
     @Override
     public String getCommandUsage(ICommandSender sender) {
-        return "/untranslator dump OR /untranslator clear";
+        return NEIClientUtils.translate("commands.untranslator.usage");
     }
 
     @Override
@@ -58,7 +59,7 @@ public class CommandUntranslator extends CommandBase {
                 sendChatErrorMessage(sender, "nei.chat.untranslator.clear.error");
             }
         } else {
-            sendChatErrorMessage(sender, getCommandUsage(sender));
+            sendChatErrorMessage(sender, "nei.commands.untranslator.usage");
         }
 
     }

@@ -107,17 +107,24 @@ public class ProfilerRecipeHandler implements ICraftingHandler, IUsageHandler {
 
             if (handler == null) {
                 this.title = result.name;
-                this.modName = "Unknown";
+                this.modName = NEIClientUtils.translate("recipe.tab.unknown");
             } else {
                 final HandlerInfo handlerInfo = GuiRecipeTab.getHandlerInfo(handler);
-                final String handlerName = handlerInfo != null ? handlerInfo.getHandlerName() : "Unknown";
+                final String handlerName = handlerInfo != null && !"Unknown".equals(handlerInfo.getHandlerName())
+                        ? handlerInfo.getHandlerName()
+                        : NEIClientUtils.translate("recipe.tab.unknown");
 
                 this.title = EnumChatFormatting.getTextWithoutFormattingCodes(handler.getRecipeName());
-                this.modName = handlerInfo != null ? handlerInfo.getModName() : "Unknown";
+                this.modName = handlerInfo != null && !"Unknown".equals(handlerInfo.getModName())
+                        ? handlerInfo.getModName()
+                        : NEIClientUtils.translate("recipe.tab.unknown");
 
-                this.tooltip.add(EnumChatFormatting.GRAY + "HandlerName: " + handlerName);
-                this.tooltip.add(EnumChatFormatting.GRAY + "HandlerID: " + handler.getOverlayIdentifier());
-                this.tooltip.add(EnumChatFormatting.GRAY + "HandlerOrder: " + NEIClientConfig.getHandlerOrder(handler));
+                this.tooltip.add(EnumChatFormatting.GRAY + NEIClientUtils.translate("recipe.tab.handler_name") + ": "
+                        + handlerName);
+                this.tooltip.add(EnumChatFormatting.GRAY + NEIClientUtils.translate("recipe.tab.handler_id") + ": "
+                        + handler.getOverlayIdentifier());
+                this.tooltip.add(EnumChatFormatting.GRAY + NEIClientUtils.translate("recipe.tab.handler_order") + ": "
+                        + NEIClientConfig.getHandlerOrder(handler));
             }
 
         }
@@ -219,7 +226,8 @@ public class ProfilerRecipeHandler implements ICraftingHandler, IUsageHandler {
         currenttip.add(r.title + ": " + r.time);
 
         if (r.handler != null) {
-            currenttip.add(EnumChatFormatting.GRAY + "Recipes: " + r.handler.numRecipes() + GuiDraw.TOOLTIP_LINESPACE);
+            currenttip.add(EnumChatFormatting.GRAY + NEIClientUtils.translate("recipe.tab.recipes") + ": "
+                    + r.handler.numRecipes() + GuiDraw.TOOLTIP_LINESPACE);
 
             if (NEIClientUtils.shiftKey()) {
                 currenttip.addAll(r.tooltip);

@@ -294,7 +294,7 @@ public class CommandRecipeId extends CommandBase {
 
     @Override
     public String getCommandUsage(ICommandSender sender) {
-        return "/recipeid [dump|fast-dump] <filename> OR /recipeid diff <prev-filename> <curr-filename> <subset name>";
+        return NEIClientUtils.translate("commands.recipeid.usage");
     }
 
     @Override
@@ -326,7 +326,7 @@ public class CommandRecipeId extends CommandBase {
         } else if ("diff".equals(command)) {
             processDiffCommand(sender, args);
         } else {
-            sendChatErrorMessage(sender, getCommandUsage(sender));
+            sendChatErrorMessage(sender, "nei.commands.recipeid.usage");
         }
 
     }
@@ -339,7 +339,7 @@ public class CommandRecipeId extends CommandBase {
         }
 
         if (args.length < 3) {
-            sendChatErrorMessage(sender, getCommandUsage(sender));
+            sendChatErrorMessage(sender, "nei.commands.recipeid.usage");
             return;
         }
 

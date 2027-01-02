@@ -124,7 +124,7 @@ public class ItemZoom extends Widget implements IContainerInputHandler {
             try {
                 this.displayName = stack.getDisplayName();
             } catch (Throwable ignored) {
-                this.displayName = "Unnamed";
+                this.displayName = NEIClientUtils.translate("inventory.unnamed");
             }
 
             // Copying the stack copies its whole NBT, so it is only done when the hovered stack changes

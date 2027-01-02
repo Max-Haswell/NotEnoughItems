@@ -10,6 +10,7 @@ import net.minecraft.util.ChatComponentTranslation;
 
 import codechicken.nei.ItemPanels;
 import codechicken.nei.LRUCache;
+import codechicken.nei.NEIClientUtils;
 import codechicken.nei.bookmark.BookmarkGrid;
 import codechicken.nei.bookmark.BookmarkGroup;
 import codechicken.nei.bookmark.BookmarkPayload;
@@ -41,7 +42,7 @@ public class CommandBookmarkAdd extends CommandBase {
 
     @Override
     public String getCommandUsage(ICommandSender sender) {
-        return "/nei_bookmark <payloadId>";
+        return NEIClientUtils.translate("commands.bookmark.usage");
     }
 
     @Override
@@ -52,7 +53,7 @@ public class CommandBookmarkAdd extends CommandBase {
     @Override
     public void processCommand(ICommandSender sender, String[] args) {
         if (args.length < 1) {
-            sender.addChatMessage(new ChatComponentText("§c/nei_bookmark <payloadId>"));
+            sender.addChatMessage(new ChatComponentText("§c" + getCommandUsage(sender)));
             return;
         }
 
@@ -61,7 +62,8 @@ public class CommandBookmarkAdd extends CommandBase {
             final NBTTagCompound payload = getCachedPayload(payloadId);
 
             if (payload == null) {
-                throw new IllegalArgumentException("Missing cached payload");
+                sender.addChatMessage(new ChatComponentTranslation("nei.chat.bookmark.missing_payload"));
+                return;
             }
 
             addBookmarkFromPayload((NBTTagCompound) payload.copy());

@@ -3,6 +3,7 @@ package codechicken.nei;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.IInventory;
 import net.minecraft.item.ItemStack;
+import net.minecraft.util.StatCollector;
 
 import cpw.mods.fml.relauncher.Side;
 
@@ -66,7 +67,7 @@ public class ExtendedCreativeInv implements IInventory {
 
     @Override
     public String getInventoryName() {
-        return "Extended Creative";
+        return StatCollector.translateToLocal("nei.inventory.extended_creative");
     }
 
     @Override

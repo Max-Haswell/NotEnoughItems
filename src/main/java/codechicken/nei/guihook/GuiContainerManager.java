@@ -177,9 +177,9 @@ public class GuiContainerManager {
         }
 
         if (namelist.isEmpty()) {
-            namelist.add("Unnamed");
+            namelist.add(translate("inventory.unnamed"));
         } else if (namelist.get(0) == null || namelist.get(0).isEmpty()) {
-            namelist.set(0, "Unnamed");
+            namelist.set(0, translate("inventory.unnamed"));
         }
 
         if (includeHandlers) {
@@ -296,7 +296,7 @@ public class GuiContainerManager {
             NEIClientConfig.logger.debug("Failed to get display name for {}", itemstack, t);
         }
 
-        return "Unnamed";
+        return translate("inventory.unnamed");
     }
 
     /**

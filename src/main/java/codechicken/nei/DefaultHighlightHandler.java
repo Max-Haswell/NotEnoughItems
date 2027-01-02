@@ -20,7 +20,7 @@ public class DefaultHighlightHandler implements IHighlightHandler {
         String name = null;
         try {
             String s = GuiContainerManager.itemDisplayNameShort(stack);
-            if (!s.endsWith("Unnamed")) name = s;
+            if (!s.endsWith(NEIClientUtils.translate("inventory.unnamed"))) name = s;
 
             if (name != null) currenttip.add(name);
         } catch (Exception e) {

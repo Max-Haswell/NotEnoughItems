@@ -90,7 +90,7 @@ public class NEIServerUtils {
     public static void sendChatItemLink(EntityPlayerMP sender, NBTTagCompound payload) {
         final String linkType = payload == null ? "" : payload.getString("linkType");
         if (!linkType.equals("item") && !linkType.equals("recipe") && !linkType.equals("group")) {
-            sender.addChatMessage(new ChatComponentText("Invalid bookmark payload"));
+            sender.addChatMessage(new ChatComponentTranslation("nei.chat.bookmark.invalid_payload"));
             return;
         }
 

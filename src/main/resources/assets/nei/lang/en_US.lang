@@ -838,3 +838,20 @@ nei.presets.mode.group.tip=Create custom collapsible items group
 nei.presets.mode.group.char=G
 
 nei.itemzoom.toggle=Use %s to toggle Item Zoom
+
+nei.chat.mismatch.client=NEI client and server versions do not match. Please update NotEnoughItems on the client.
+nei.chat.mismatch.server=NEI client and server versions do not match. Please update NotEnoughItems on the server.
+nei.subsets.Mod.Minecraft=Minecraft
+nei.subsets.Items.Potions.Lingering=Lingering Potions
+nei.inventory.unnamed=Unnamed
+nei.inventory.extended_creative=Extended Creative
+nei.recipe.tab.unknown=Unknown
+nei.recipe.tab.handler_name=Handler Name
+nei.recipe.tab.handler_id=Handler ID
+nei.recipe.tab.handler_order=Handler Order
+nei.recipe.tab.recipes=Recipes
+nei.chat.bookmark.invalid_payload=Invalid bookmark payload
+nei.chat.bookmark.missing_payload=Bookmark data is not available in the cache
+nei.commands.bookmark.usage=/nei_bookmark <payloadId>
+nei.commands.recipeid.usage=/recipeid [dump|fast-dump] <filename> OR /recipeid diff <prev-filename> <curr-filename> <subset name>
+nei.commands.untranslator.usage=/untranslator dump OR /untranslator clear
